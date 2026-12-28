@@ -1,4 +1,4 @@
-"""Run the pipeline: python -m firmmatch.pipeline [extract] [transform]
+"""Run the pipeline: python -m firmmatch.pipeline [extract] [transform] [load]
 
 With no arguments every step runs in order.
 """
@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from firmmatch.extract import extract
+from firmmatch.load import get_collection, load
 from firmmatch.transform import transform
 
 DATA = Path("data")
@@ -22,7 +23,13 @@ def run_transform() -> None:
     log.info("kept %s, rejected %s (reasons in data/rejects.jsonl)", kept, rejected)
 
 
-STEPS = {"extract": run_extract, "transform": run_transform}
+def run_load() -> None:
+    companies = get_collection()
+    counts = load(DATA / "clean.jsonl", companies)
+    log.info("loaded %s; %s companies in MongoDB", counts, companies.count_documents({}))
+
+
+STEPS = {"extract": run_extract, "transform": run_transform, "load": run_load}
 
 
 def main() -> None:
