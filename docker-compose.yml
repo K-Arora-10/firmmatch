@@ -1,0 +1,25 @@
+name: firmmatch
+
+services:
+  mongo:
+    image: mongo:8
+    # No published port: only the api container can reach this database.
+    volumes: ["mongo_data:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build: .
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [".:/app"]
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo_data:

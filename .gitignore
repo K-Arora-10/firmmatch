@@ -1,0 +1,6 @@
+# data pulled from GLEIF and match outputs stay on this machine
+data/
+.env
+__pycache__/
+.pytest_cache/
+.venv/
