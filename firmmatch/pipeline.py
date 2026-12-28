@@ -3,6 +3,7 @@
 With no arguments every step runs in order.
 """
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -10,7 +11,7 @@ from firmmatch.extract import extract
 from firmmatch.load import get_collection, load
 from firmmatch.transform import transform
 
-DATA = Path("data")
+DATA = Path(os.getenv("FIRMMATCH_DATA", "data"))
 log = logging.getLogger("firmmatch")
 
 
@@ -20,7 +21,7 @@ def run_extract() -> None:
 
 def run_transform() -> None:
     kept, rejected = transform(DATA / "raw.jsonl", DATA / "clean.jsonl", DATA / "rejects.jsonl")
-    log.info("kept %s, rejected %s (reasons in data/rejects.jsonl)", kept, rejected)
+    log.info("kept %s, rejected %s (reasons in %s)", kept, rejected, DATA / "rejects.jsonl")
 
 
 def run_load() -> None:

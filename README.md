@@ -60,6 +60,16 @@ docker compose run --rm api python -m pytest
 docker compose run --rm api python -m firmmatch.evaluate
 ```
 
+### Daily refresh with Airflow (optional)
+
+```
+docker compose --profile airflow up -d --build
+```
+
+This runs extract, transform and load once a day (midnight UTC) while the container is running, plus
+once shortly after you first start it. Watch it at http://localhost:8080. The workflow is in
+[`dags/firmmatch_daily.py`](dags/firmmatch_daily.py).
+
 ## Sample input and output
 
 [`samples/names.csv`](samples/names.csv):
@@ -91,6 +101,7 @@ From my runs on 28 December 2026.
 | Records downloaded | 10,000 in 49 seconds |
 | Kept / rejected | 9,992 / 8 (GLEIF gives their status as "NULL") |
 | Added on first load / second load | 9,992 / 0 |
+| Scheduled Airflow run, start to finish | 78 seconds, 0 duplicates added |
 
 Accuracy on the 50 names in [`labels/names.csv`](labels/names.csv):
 
