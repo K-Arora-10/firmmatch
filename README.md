@@ -113,9 +113,9 @@ Accuracy on the 50 names in [`labels/names.csv`](labels/names.csv):
 
 So **33 of 50 were fully automatic and correct**, 17 needed a person, and all 26 automatic matches were right.
 
-**About the labels:** the companies were picked at random. Claude (an AI assistant) wrote the messy
-spellings and suggested the answers, and I checked all 50 before the matcher ran on them. Nothing
-was tuned afterwards. Fifty names is a small test, so treat these numbers as a rough guide.
+**About the labels:** the companies were picked at random. The messy spellings and suggested answers
+were drafted first, and I then checked all 50 before the matcher ran on them. Nothing was tuned
+afterwards. Fifty names is a small test, so treat these numbers as a rough guide.
 
 ## Known limits
 
@@ -125,4 +125,4 @@ was tuned afterwards. Fifty names is a small test, so treat these numbers as a r
   of known companies, the right one was not among the candidates shown.
 - The API has no login, so it only listens on your own computer.
 
-Built with help from Claude Code. Company data comes from GLEIF.
+Company data comes from GLEIF.
